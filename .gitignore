@@ -1,0 +1,15 @@
+# dataset folders
+chest_xray/
+chest_xray*/
+test/
+train/
+val/
+# model weights and checkpoints
+*.pth
+*.pt
+# gradients / weights text dumps
+*weights*.txt
+*gradients*.txt
+# outputs, caches
+gradcam_outputs/
+__MACOSX/

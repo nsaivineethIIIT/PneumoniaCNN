@@ -1,0 +1,106 @@
+Slide  1.  The  Input  Tensor  ●  Dimensions:  Look  for  (Batch,  Channels,  Height,  Width)  for  images  or  (Batch,  
+Seq_Len,
+ 
+Features)
+ 
+for
+ 
+time-series
+ 
+&
+ 
+Data
+ 
+Type:
+ 
+Ensure
+ 
+it
+ 
+is
+ 
+float32
+ 
+/int64
+ Slide2.  The  "Major  Blocks"  ●  Encoder/Decoder  ●  Attention  Mechanisms:  Squeeze-and-Excitation  (SE)  etc   Slides  3-5.  Layer-Wise  Specifications   Layer  number  and  Type  
+Parameters  Output  of  the  layer  
+CNN  in_channels,  out_channels,  kernel_size  (3x3  is  standard),  stride,  and  padding.  Pooling  
+No  of  feature  maps  and  sizes  
+RNN/LSTM  
+input_size,  hidden_size,  and  num_layers.  Check  if  bidirectional=True.  
+Output  dimensions  
+FFNN  (Linear)  
+in_features  and  out_features.  Output  dimensions  
+Activations  
+ReLU  (standard),  GELU  (Transformers),  or  Sigmoid/Softmax  (output).  
+Values  range  
+ Slide  6.  Layer  Outputs  and  Gradients  Show  layer  output  values/feature  maps  and  backpropagated  gradients  for  any  2  
+layers.
+ 
+ Slide  7.  The  Loss  Function  and  Optimizer  ●  Loss  Functions:  *  MSE  (Mean  Squared  Error):  Regression  tasks.  ○  Cross-Entropy  (CE):  Classification  (Multi-class).  ○  Mutual  Information  (MI):  Often  found  in  Contrastive  Learning  or  
+Self-Supervised
+ 
+setups.
+ ●  Optimizers:  Look  for  Adam  (adaptive,  common),  SGD  (with  momentum),  or  
+RMSprop.
+ 
+Learning
+ 
+Rate
+ 
+(lr)
+ 
+and
+ 
+Weight
+ 
+Decay
+ 
+etc.
+  Slide  8.  Training  Log  ●  Loss  Trajectory:  Look  for  a  steady  decline.  If  it  plateaus  too  early,  the  learning  
+rate
+ 
+might
+ 
+be
+ 
+too
+ 
+high
+ 
+or
+ 
+the
+ 
+model
+ 
+capacity
+ 
+too
+ 
+low.
+ ●  Validation  Accuracy:  If  training  accuracy  is  99%  but  validation  is  70%,  the  
+model
+ 
+is
+ 
+Overfitting.
+ ●  Epochs:  Note  where  the  "Early  Stopping"  happened  or  where  the  learning  rate  
+was
+ 
+decayed
+ 
+(the
+ 
+"staircase"
+ 
+effect
+ 
+in
+ 
+loss).
+  Slide  9.  Conclusion  and  observations:  Receptive  Field  analysis,  Computational  
+complexity
+ 
+etc.
+ 
